@@ -1,17 +1,33 @@
-DIZZY HUNTERS – EINFACHER MITGLIEDERLOGIN
+FAIRY FROGS – KLEINES WEBSITE-UPDATE
 
-Passwort im Browser: DIZZY4EVER
+1. Supabase: Edge Functions → bestehende Funktion mit der Endpoint-Endung
+   /functions/v1/gaestebuch-einreichen öffnen (nicht bloom-heart-accounts).
+   Unter Code die bisherige index.ts sichern und durch den vollständigen Inhalt
+   von SUPABASE-FUNCTION-gaestebuch.ts ersetzen. Funktion erneut deployen.
+   Verify JWT with legacy secret muss für diese öffentliche Gästebuchfunktion
+   deaktiviert sein (kein Login beim Schreiben/Lesen). Nicht für andere Funktionen ändern.
+   Die neue Funktion akzeptiert die Website https://fairyfrogs.github.io,
+   veröffentlicht neue Einträge direkt als approved und behält die serverseitige
+   Eingabeprüfung und 5-Minuten-Sperre pro IP-Hash bei. Die optionale bestehende
+   Discord-Benachrichtigung meldet nun die Veröffentlichung, keine Freigabe.
+   Es ist kein neues Secret und keine neue SQL-Migration nötig, sofern die bisherige
+   Gästebuch-Tabelle und Rate-Limit-Funktion bereits installiert sind.
 
-1. Auf GitHub nur diese zwei Dateien hochladen:
-   - mitglieder.html
-   - mitglieder-einfach-login.js
-   Die vorhandene missionen-dizzy.js unverändert lassen.
-2. Falls nach dem Login keine Missionen erscheinen (Berechtigungsfehler),
-   SUPABASE_MISSIONEN_LESEN.sql im Supabase SQL Editor ausführen.
-3. GitHub Pages neu laden (Strg+F5).
+2. GitHub: Nur diese sieben Dateien aus dem ZIP ins Hauptverzeichnis hochladen
+   und die vorhandenen ersetzen (keine anderen Dateien löschen):
+   mitglieder.html, leitungszentrale.html, gaestebuch.html, guestbook.js,
+   dressage-academy.html, regelwerk.html, leitungs-gaestebuch.html.
+   Die letzten drei sind Weiterleitungen; die alten verschlüsselten Quelldateien
+   bleiben unangetastet. Blooming Heart und die persönlichen Konten bleiben unverändert.
+   SUPABASE-FUNCTION-gaestebuch.ts und diese Anleitung müssen NICHT zu GitHub.
 
-WICHTIG: Dieser Zugang ist wie ein einfacher Website-Passwortschirm,
-KEINE echte Zugriffssperre. HTML/JS sind öffentlich; Missionen werden
-mit dem beigefügten SQL für jedermann über die API lesbar.
-Keine privaten oder sensiblen Inhalte dort eintragen.
-Die Leitungszentrale und Bewerbungen bleiben separat geschützt.
+3. Nach Veröffentlichung Website mit Strg+F5 neu laden. Einen Testeintrag absenden
+   und danach im Gästebuch auf Weiter klicken. Er muss ohne Freigabe erscheinen.
+   Danach beide privaten Bereiche prüfen. Falls nötig Testeintrag im Supabase
+   Table Editor, gaestebuch_eintraege, löschen oder status auf rejected setzen.
+
+Hinweis: Alte genehmigte Einträge bleiben sichtbar; alte pending/rejected-Einträge
+werden nicht automatisch öffentlich. Bei Bedarf alte pending-Einträge im Table
+Editor einzeln prüfen und status auf approved setzen. Ohne Vorabmoderation können
+auch unerwünschte Einträge öffentlich erscheinen; diese lassen sich weiterhin im
+Table Editor ausblenden. Die bisherige Admin-Webseite wird nicht mehr angeboten.

@@ -20,7 +20,7 @@
       target.append(node('h3','pl-book-title','Unser Gästebuch'));
       target.append(node('div','pl-book-moon','☽ ✧ ☾'));
       target.append(node('p','pl-book-intro','Jede Begegnung hinterlässt einen Funken Magie. Hier bewahren wir eure lieben Worte und Erinnerungen.'));
-      target.append(node('p','pl-book-signature','In Liebe, die Platis ♡'));
+      target.append(node('p','pl-book-signature','In Liebe, die Fairy Frogs ♡'));
     } else if(page.kind==='entry'){
       const e=page.entry;
       target.append(node('div','pl-book-small','✧ EIN LIEBER GRUSS ✧'));
@@ -32,7 +32,7 @@
     } else {
       target.append(node('div','pl-book-small','✒ DEINE SEITE'));
       target.append(node('h3','pl-entry-name','Schreib uns!'));
-      target.append(node('p','pl-form-intro','Hinterlasse einen Gruß für die Fairy Frogs. Nach Freigabe bekommt er seine eigene Buchseite.'));
+      target.append(node('p','pl-form-intro','Hinterlasse einen Gruß für die Fairy Frogs. Dein Gruß erscheint direkt öffentlich auf einer eigenen Buchseite.'));
       target.append(form);
     }
     target.append(node('div','pl-page-number',String(index+1)));
@@ -56,8 +56,8 @@
       const data=await res.json();if(!Array.isArray(data))throw new Error('Ungültige Antwort');
       entries=data.filter(e=>e&&e.status==='approved'&&typeof e.name==='string'&&typeof e.message==='string').slice(0,100);
       count.textContent=entries.length+' '+(entries.length===1?'Eintrag':'Einträge');
-      position=0;render();
-    }catch(err){count.textContent='Einträge momentan nicht erreichbar';entries=[];render();}
+      position=0;render();return true;
+    }catch(err){count.textContent='Einträge momentan nicht erreichbar';entries=[];render();return false;}
   }
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(!form.reportValidity())return;
@@ -66,8 +66,13 @@
     try{
       const payload={name:document.getElementById('guestbook-name').value.trim(),club:document.getElementById('guestbook-club').value.trim(),message:document.getElementById('guestbook-message').value.trim()};
       const res=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      const data=await res.json();if(!res.ok)throw Error(data.error||'Senden fehlgeschlagen');
-      form.reset();hint.textContent='✓ Danke! Dein Eintrag wartet auf die Freigabe durch die Leitung.';
+      const data=await res.json();if(!res.ok||data.success!==true)throw Error(data.error||'Senden fehlgeschlagen');
+      form.reset();hint.textContent='✓ Danke! Dein Eintrag wurde gesendet.';
+      const loaded=await load();
+      if(isMobile()){position=1;render();}
+      if(data.published===true&&loaded){hint.textContent='✓ Danke! Dein Eintrag wurde veröffentlicht. Mit „Weiter“ gelangst du zu den Grüßen.';}
+      else if(data.published===true){hint.textContent='✓ Dein Eintrag wurde veröffentlicht. Die Anzeige konnte nicht aktualisiert werden. Bitte lade die Seite neu.';}
+      else{hint.textContent='✓ Dein Eintrag wurde gespeichert. Die automatische Veröffentlichung ist noch nicht bestätigt.';}
     }catch(err){hint.textContent='Fehler: '+err.message;}finally{btn.disabled=false;}
   });
   render();load();
