@@ -131,3 +131,65 @@ body:before{background:radial-gradient(circle at 65% 45%,#bfdab833,transparent 3
 
 /* Fairy Frogs: navigation and category tiles */
 .topic-grid{display:grid;gap:14px}.topic-link{display:flex;align-items:center;gap:16px;padding:20px 22px;border:1px solid #b5c9a8;border-radius:18px;background:linear-gradient(125deg,#f4f8ee,#dce9d4);color:#304c35;box-shadow:0 6px 18px #304c3512;transition:background .2s,transform .2s,border-color .2s}.topic-link:hover,.topic-link:focus-visible{background:#cbdcc1;border-color:#78966c;color:#253e29;transform:translateY(-2px)}.topic-icon{background:#d1e1c7;color:#426443;border:1px solid #b4c9a7;border-radius:50%;width:42px;height:42px;display:grid;place-items:center;flex-shrink:0}.topic-arrow{color:#54764e;margin-left:auto}.topic-link small{color:#54694e;display:block}.group-link:hover,.group>button:hover,.direct:hover{color:#365d39;background:#e2edd9;border-radius:10px}.sub a:hover,.sub a:focus-visible{background:#dce9d4;color:#304c35}.btn:focus-visible,.topic-link:focus-visible{outline:2px solid #53764e;outline-offset:3px}.card p,li,.card a{color:#405a3e}.lutz-role,.team-subtitle,.lutz-links a,.lutz-links span{color:#456742}.lutz-photo img,.team-photo,.team-photo-placeholder{border:1px solid #b5c9a8}.team-photo-placeholder{background:#e1ecd9;color:#526c4b}.lutz-links a,.lutz-links span{background:#e4eedc;border-color:#b5c9a8}.member-symbol{color:#63835a}.card .btn:not(.ghost){color:white}.card .btn.ghost{color:#426742}
+
+/* Fairy Frogs – Enchanted Pond / Logo-Farbwelt (12.12.2026).
+   Nur Farben, Hintergründe, Rahmen und Kontraste; keine Layout- oder Inhaltsänderung. */
+:root{
+ --ff-forest:#20372f;--ff-deep:#142820;--ff-moss:#42634e;--ff-ink:#263d33;
+ --ff-muted:#52635b;--ff-lilac:#c9b0d7;--ff-violet:#694c77;--ff-pink:#e7a4cb;
+ --ff-rose:#f7e5f0;--ff-mist:#eff4ed;--ff-paper:#fcfafc;--ff-line:#c9c4d2;
+ --bg:#eff4ed;--card:#fcfafc;--purple:#694c77;--lav:#eaddf0;--silver:#20372f;--fairy-ink:#263d33;
+}
+body{color:var(--ff-ink);background:radial-gradient(ellipse at 9% 12%,#e9ddeb 0%,transparent 42%),radial-gradient(ellipse at 92% 70%,#dcebe1 0%,transparent 46%),#eff4ed!important}
+body:before{background:radial-gradient(circle at 65% 45%,#e7a4cb24,transparent 38%)}
+header{background:#20372ff5!important;border-color:#c9b0d755!important;box-shadow:0 6px 25px #14282022}
+header .brand,header .direct,header .group>button,header .nav .group>.group-link,header .mobile{color:#f6edf7!important}
+header .direct:hover,header .group>button:hover,header .nav .group>.group-link:hover,header .nav .group>.group-link:focus-visible{color:#f4b9db!important}
+.brand-with-logo img{border-color:var(--ff-lilac);box-shadow:0 0 15px #e7a4cb44}
+header .sub{background:#263f35!important;border-color:#a991b8!important;box-shadow:0 15px 40px #14282055;color:#f6edf7!important}
+header .sub a{color:#f6edf7!important}header .sub a:hover,header .sub a:focus-visible{background:#46564e!important;color:#ffd2eb!important}
+header .mobile{border-color:#b9a2c6!important}
+@media(max-width:800px){header .menu{background:#20372f!important;color:#f6edf7!important}}
+h1,h2,h3{color:var(--ff-forest);text-shadow:none}h1{text-shadow:0 0 28px #c9b0d755}
+.eyebrow,.tag,.kicker,.subtitle,.schedule-note,.db-hint,.fairy-tagline,.pond-art,.guestbook-muted,.guestbook-hint,.guestbook-optional,.member-explain,.team-subtitle,.lutz-role{color:var(--ff-violet)!important}
+.card,details,.topic-link,.pl-wait-column,.application-fields .field,.application-preview,.guestbook-entry,.calendar-modal-card{background:linear-gradient(145deg,#fffdfd,#edf0ec)!important;border-color:var(--ff-line)!important;box-shadow:0 12px 30px #233b3020;color:var(--ff-ink)}
+.card p,.card li,li,.card a,.topic-link,.topic-link small,.pl-wait-note,.pl-wait-column p,.pl-wait-empty,.application-fields small,.application-bottom p,.application-footnote{color:var(--ff-ink)}
+.card a:not(.btn),.topic-arrow,.application-steps li::marker,.lutz-links a{color:var(--ff-violet)}
+.btn,.card .btn:not(.ghost),.application-welcome .apply-link,.pl-book-arrow{background:#694c77!important;border-color:#694c77!important;color:#fff!important}
+.btn.ghost,.card .btn.ghost{background:#f7eaf4!important;border-color:#a88cb8!important;color:#52355e!important}
+.btn:hover,.card .btn:hover,.pl-book-arrow:hover:not(:disabled){background:#50365d!important;border-color:#50365d!important;color:#fff!important;filter:none}
+.btn.ghost:hover,.card .btn.ghost:hover{background:#ead5e8!important;color:#432a4e!important}
+:where(a,button,input,textarea,select,summary):focus-visible{outline:2px solid #9566a3;outline-offset:3px}header :focus-visible{outline-color:#f4b9db}
+input,textarea,select,.application-fields input:not([type=radio]),.application-fields textarea,.application-fields select{background:#fffdfd!important;color:var(--ff-ink)!important;border-color:#a99bb3!important;color-scheme:light}
+input::placeholder,textarea::placeholder,.application-fields input::placeholder,.application-fields textarea::placeholder{color:#65736c!important;opacity:1}
+label,.application-fields label,.application-fields legend,summary{color:var(--ff-forest)}
+.application-fields label span,.application-fields legend span,.application-topline,.magic-glyph{color:var(--ff-violet)}
+.choice-grid span{background:#f5eef7;color:var(--ff-ink);border-color:#bfaecb}.choice-grid input:checked+span{background:#694c77;color:white;border-color:#694c77}
+.notice,.application-note,.original-story,.placeholder,.team-photo-placeholder{background:linear-gradient(135deg,#f6eaf4,#edf3ed)!important;border-color:#b49abd!important;color:var(--ff-ink)!important}
+.lutz-links a,.lutz-links span{background:#f4e8f3;border-color:#c9b0d7}.lutz-links a:hover,.topic-link:hover,.topic-link:focus-visible{background:#ebddec!important;color:var(--ff-forest)!important;border-color:#a78ab4!important}
+.rank-number,.rank-intro h2,.rank-details h2,.rank-role{color:var(--ff-violet)}
+footer{background:#20372f;color:#f0e5f1!important;border-color:#b49abd}
+#pl-visit-counter{background:#2c463b!important;border-color:#c9b0d7!important;box-shadow:none!important}#pl-visit-counter div{color:#f4e8f4!important}#pl-visit-counter div:last-child{color:#e7a4cb!important}
+.home,.concept{--forest:#20372f!important;--moss:#694c77!important;--line:#c9c4d2!important;--cream:#fcfafc!important}
+.home .opening,.concept .opening,.fairy-hero{background:radial-gradient(ellipse at 72% 18%,#48634e66,transparent 54%),radial-gradient(ellipse at 10% 85%,#67496a66,transparent 50%),linear-gradient(140deg,#142820,#263e33)!important;border-color:#9c85aa!important;color:#f5eef5!important;box-shadow:0 18px 42px #20372f28}
+.home .opening h1,.concept .opening h1,.fairy-hero h1,.home .opening .lead,.concept .opening .lead,.fairy-hero .lead,.home .opening p,.concept .opening p{color:#f5eef5!important}
+.home .opening .kicker,.concept .opening .kicker,.home .opening .tagline,.fairy-hero .eyebrow,.fairy-hero .fairy-tagline,.fairy-hero .pond-art{color:#edb9dc!important}
+.home .opening .btn:not(.ghost),.concept .opening .btn:not(.ghost),.fairy-hero .btn:not(.ghost){background:#e7a4cb!important;border-color:#e7a4cb!important;color:#38273b!important}
+.home .opening .btn:not(.ghost):hover,.concept .opening .btn:not(.ghost):hover{background:#f3c6e1!important;color:#38273b!important}
+.home .opening img[alt='Fairy Frogs Logo'],.hero-logo{border-color:#c9b0d7;box-shadow:0 12px 34px #e7a4cb38}
+.home .quote,.concept .quote{background:linear-gradient(145deg,#20372f,#38433e)!important;color:#f9edf7!important}
+.home .quote p,.concept .quote p{color:#f9edf7!important}.home .quote .kicker,.concept .quote .kicker{color:#e7a4cb!important}
+.home .closing,.concept .closing,.home .story-paper,.journey .reminder,.application-welcome,.concept .bloom-card,.concept .bloom-status,.home .meeting,.concept .meeting,.dress-list li,.item-info dl div,.pl-aufnahme,.pl-countdown>div{background:linear-gradient(145deg,#fcfafc,#e9e5ee)!important;border-color:var(--ff-line)!important;color:var(--ff-ink)!important}
+.home .ornament,.concept .ornament,.home .end,.home .story-heading,.home .story-sub,.home .story-ending,.journey .pond-divider,.journey .signature,.pond-divider,.gatherings-signature,.gatherings .date,.section-title .number,.companion-title,.ornament,.divider,.application-welcome .greeting,.application-welcome .motto,.application-welcome .signature,.application-welcome .requirements{color:var(--ff-violet)!important}
+.home .story-prose,.home .story-prose .dialogue,.application-welcome p,.item-info,.item-info dt,.dress-list .item-db{color:var(--ff-ink)!important}
+.dress-list .item-db:hover,.dress-list .item-db:focus-visible{background:#eaddef!important;color:var(--ff-ink)!important}
+.ff-heading-text{color:var(--ff-forest)!important}
+.ff-art-title .ff-title-image{filter:drop-shadow(0 1px 2px #20372fbb) drop-shadow(0 3px 4px #694c7755)!important}
+.home .opening .ff-title-image{filter:drop-shadow(0 3px 8px #0007)!important}
+.ff-scene{border-color:#a98db8!important;box-shadow:0 14px 34px #20372f30!important}
+.pl-book-shell{background:linear-gradient(130deg,#dce8df,#d9c9e2,#eaf0e9)!important;border-color:#89749c!important;box-shadow:0 16px 40px #20372f44}
+.pl-book-top{color:var(--ff-violet)!important}
+#pl-page-left,#pl-page-right{background:linear-gradient(110deg,#344b40,#20372f 18%,#2b4037)!important;color:#f7edf7!important;border-color:#a48cb4}
+.pl-book-page :is(.pl-page-ornament,.pl-book-small,.pl-book-title,.pl-entry-name,.pl-book-moon,.pl-book-signature,.pl-book-divider,.pl-page-number,.pl-entry-club,.pl-entry-date,.pl-page-blank){color:#e7b8db!important}
+.pl-book-page :is(.pl-book-intro,.pl-form-intro,.pl-entry-message,#guestbook-form label,.guestbook-hint,.guestbook-optional){color:#f5eef5!important}
+.pl-book-page #guestbook-form input,.pl-book-page #guestbook-form textarea{background:#f9f4f9!important;color:#263d33!important;border-color:#c9b0d7!important}
